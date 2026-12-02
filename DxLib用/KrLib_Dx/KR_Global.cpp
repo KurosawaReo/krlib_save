@@ -147,7 +147,7 @@ namespace KR
 	Pie::Pie() :
 		pos(0, 0), r(10), stAng(0), arcAng(0), color(ColorID::White), thick(1) //èâä˙íl.
 	{}
-	Pie::Pie(DBL_XY _pos, double _r, double _stAng, double _arcAng, MY_COLOR _color, float _thick) :
+	Pie::Pie(DBL_XY _pos, double _r, ANGLE _stAng, ANGLE _arcAng, MY_COLOR _color, float _thick) :
 		pos(_pos), r(_r), stAng(_stAng), arcAng(_arcAng), color(_color), thick(_thick) //èâä˙íl.
 	{}
 	//ï`âÊ.
@@ -179,8 +179,8 @@ namespace KR
 		points(_points), color(_color), thick(_thick)
 	{}
 	//ï`âÊ.
-	void Spline::Draw(int degree, bool isDot, bool isAnti, bool isCameraDisp) const {
-		DrawSplineKR(*this, degree, isDot, isAnti, isCameraDisp);
+	void Spline::Draw(bool isDot, bool isAnti, bool isCameraDisp) const {
+		DrawSplineKR(*this, isDot, isAnti, isCameraDisp);
 	}
 
 // Å•*--=<[ ê}å` : Polygon ]>=--*Å• //

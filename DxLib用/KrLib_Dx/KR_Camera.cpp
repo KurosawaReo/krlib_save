@@ -17,17 +17,16 @@ namespace KR
 	void Camera::SetPos(DBL_XY _pos) {
 		inst.cameraPos = { _pos.x, _pos.y };
 	}
-	void Camera::SetAng(double _ang) {
-		inst.cameraAng = _ang;
-		inst.cameraAng = Calc::FixAngle360(inst.cameraAng); //0Å`360ìxÇ…ê≥ãKâª.
+	void Camera::SetAng(ANGLE _ang) {
+		inst.cameraAng = _ang.Fix360(); //0Å`360ìxÇ…ê≥ãKâª.
 	}
 
 	//add.
 	void Camera::AddPos(DBL_XY _pos, bool isLocal) {
 		//[local] äpìxÇçló∂ÇµÇƒâ¡éZ.
 		if (isLocal) {
-			DBL_XY vec  = Calc::AngToVector(inst.cameraAng-90);
-			double dist = Calc::Dist(DBL_XY(0, 0), _pos);
+			const DBL_XY vec  = ANGLE(inst.cameraAng - 90).Vector();
+			const double dist = (DBL_XY(0, 0) - _pos).Dist();
 			inst.cameraPos.x += vec.x * dist;
 			inst.cameraPos.y += vec.y * dist;
 		}
@@ -37,8 +36,7 @@ namespace KR
 			inst.cameraPos.y += _pos.y;
 		}
 	}
-	void Camera::AddAng(double _ang) {
-		inst.cameraAng += _ang;
-		inst.cameraAng = Calc::FixAngle360(inst.cameraAng); //0Å`360ìxÇ…ê≥ãKâª.
+	void Camera::AddAng(ANGLE _ang) {
+		inst.cameraAng = ANGLE(inst.cameraAng + _ang).Fix360(); //0Å`360ìxÇ…ê≥ãKâª.
 	}
 }
