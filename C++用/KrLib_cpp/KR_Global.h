@@ -1,6 +1,6 @@
 /*
    - KR_Global.h - (C++)
-   ver.2026/12/02
+   ver.2026/12/10
 
    KrLib全体で使う汎用プログラム。
 */
@@ -51,8 +51,8 @@ using std::function;
 #define _dbl(n)   static_cast<double>(n)             //double型変換マクロ.
 #define _byte(n)  static_cast<BYTE>  (n)             //BYTE型変換マクロ.
 //角度変換マクロ.
-#define _rad(n) (n)*(M_PI/180)
-#define _deg(n) (n)*(180/M_PI)
+#define _rad(n) ((n)*(M_PI/180))
+#define _deg(n) ((n)*(180/M_PI))
 //便利マクロ.
 #define _if_check(n)				assert(n); if(n)					//if文の前に同条件のassertを挟む.
 #define _return(num, condi)			if (condi) { return (num); }		//条件に合うならreturnする(cond = 条件)
@@ -60,6 +60,9 @@ using std::function;
 #define _elif						else if								//「else if」の略.
 #define _param_ret_ptr(ptr, value)	if (ptr) { *(ptr) = (value); }		//返り値引数ポインタ用.
 #define _requires_num_only(T)		requires std::is_arithmetic_v<T>	//requiresで数値限定を指定する用.
+
+//別の.hで使うため、デフォルトで導入.
+#include "KR_FlagEnum.h"
 
 //KrLib名前空間.
 namespace KR
@@ -324,8 +327,8 @@ namespace KR
 		ANGLE(double _deg) : deg(_deg) {}
 
 		//角度計算.
-		DBL_XY Vector()  const;
-		ANGLE  Fix360()  const;
+		DBL_XY Vector() const;
+		ANGLE  Fix360() const;
 		double Diff(ANGLE target) const;
 		
 		//演算子.
@@ -359,11 +362,12 @@ namespace KR
 	//面(当たった面など)
 	enum class Surface
 	{
-		All,        //四面.
-		Horizontal, //左右面.
-		Vertical,   //上下面.
-		None        //なし.
+		None       = 0,                     //なし.
+		Horizontal = 1 << 0,                //左右面.
+		Vertical   = 1 << 1,                //上下面.
+		All        = Horizontal | Vertical  //四面.
 	};
+	_flag_enum(Surface);
 
 	//<T> 数値が範囲内か.
 	template<typename T> _requires_num_only(T)

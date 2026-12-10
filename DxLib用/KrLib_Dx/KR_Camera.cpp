@@ -25,10 +25,10 @@ namespace KR
 	void Camera::AddPos(DBL_XY _pos, bool isLocal) {
 		//[local] Šp“x‚ğl—¶‚µ‚Ä‰ÁZ.
 		if (isLocal) {
-			const DBL_XY vec  = ANGLE(inst.cameraAng - 90).Vector();
-			const double dist = (DBL_XY(0, 0) - _pos).Dist();
-			inst.cameraPos.x += vec.x * dist;
-			inst.cameraPos.y += vec.y * dist;
+			//ƒJƒƒ‰‚ÌŒü‚«‚É‡‚í‚¹‚Ä‰ñ“]‚µ‚Ä‰ÁZ.
+			const DBL_XY right = inst.cameraAng.Vector();
+			const DBL_XY down  = ANGLE(inst.cameraAng + 90).Vector();
+			inst.cameraPos += right * _pos.x + down * _pos.y;
 		}
 		//[world] Šp“x‚ğl—¶‚¹‚¸‰ÁZ.
 		else {

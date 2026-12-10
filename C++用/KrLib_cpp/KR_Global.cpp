@@ -15,7 +15,7 @@ namespace KR
 	ANGLE ANGLE::Fix360() const {
 		//‡@ -360`360 ‚É‚·‚é.
 		//‡A    0`720 ‚É‚µ‚Ä360‚Å—]‚èZ.
-		return fmod(fmod(deg, 360.0) + 360, 360.0);
+		return ANGLE(fmod(fmod(deg, 360.0) + 360, 360.0));
 	}
 
 	//Šp“x‚Ì·(-180`+180)‚ğŒvZ.

@@ -113,7 +113,10 @@ namespace KR
 		}
 		//アンチエイリアスなし.
 		else {
-			int err = DrawCircle(_int_r(drawPos.x), _int_r(drawPos.y), _int_r(cir.r), cir.color.GetColorCode(), isFill, _int_r(cir.thick));
+			//整数に丸めると0になるので, 最低1にする.
+			const int thick = (_int_r(cir.thick) < 1) ? 1 : _int_r(cir.thick);
+
+			int err = DrawCircle(_int_r(drawPos.x), _int_r(drawPos.y), _int_r(cir.r), cir.color.GetColorCode(), isFill, thick);
 			if (err < 0) {
 				throw ErrorMsg(_T("DrawCircleKR"), _T("DrawCircleエラー"));
 				return;
@@ -307,7 +310,7 @@ namespace KR
 
 			Line line;
 			line.stPos = pos1;
-			line.edPos = pie.pos;
+			line.edPos = pos2;
 			line.color = pie.color;
 			line.thick = pie.thick;
 			//線を描画.
@@ -398,6 +401,7 @@ namespace KR
 				line.stPos = Calc::SplinePoint(spline, degree, t);
 				line.edPos = Calc::SplinePoint(spline, degree, nt);
 				line.thick = spline.thick;
+				line.color = spline.color;
 				//描画.
 				try {
 					line.Draw(isAnti, isCameraDisp);

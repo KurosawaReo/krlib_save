@@ -77,7 +77,7 @@ namespace KR
 
 		//当たり判定(四角と円)
 		//任意で引数から当たった面を受け取れる.
-		bool HitBoxCir(const Box& box, const Circle& cir, Surface* surface) {
+		bool HitBoxCir(const Box& box, const Circle& cir, Flags<Surface>* surface) {
 
 			DBL_XY nearest = cir.pos;
 
@@ -215,7 +215,7 @@ namespace KR
 				return spline.points.back();  //終点の座標.
 			}
 
-			DBL_XY p{ -1, -1 };
+			DBL_XY p{ 0, 0 };
 
 			for (int j = 0; j < count; j++) {
 				double b = BSplineBasis(j, degree, time, knots);
